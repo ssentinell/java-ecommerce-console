@@ -1,0 +1,64 @@
+=== PRODUCT CATALOG ===
+[P1005] Canon EOS R50 | category=CAMERA | price=899.99 | stock=4
+[P1003] iPad Air | category=TABLET | price=799.99 | stock=7
+[P1004] Sony WH-1000XM5 | category=ACCESSORY | price=349.99 | stock=20
+[P1001] iPhone 15 | category=SMARTPHONE | price=999.99 | stock=10
+[P1002] MacBook Air M3 | category=LAPTOP | price=1499.99 | stock=5
+
+=== CUSTOMER ===
+Customer{id='C001', fullName='Egor Petrov', email='egor@example.com'}
+
+=== SHOPPING CART ===
+- iPhone 15 x1 = 999.99
+- Sony WH-1000XM5 x2 = 699.98
+- iPad Air x1 = 799.99
+Subtotal: 2499.96
+VAT (12%): 300.00
+Total with VAT: 2799.96
+
+=== ORDER DETAILS ===
+Order ID: ORD-2026-001
+Customer: Egor Petrov
+- iPhone 15 x1 = 999.99
+- Sony WH-1000XM5 x2 = 699.98
+- iPad Air x1 = 799.99
+Total amount: 2799.96
+Order status: PENDING
+Payment status: PENDING
+Order ORD-2026-001 status: PENDING -> CONFIRMED
+Order ORD-2026-001 status: CONFIRMED -> PROCESSING
+
+=== PAYMENT SCENARIO 1 ===
+
+[Ozon] Starting payment for order: ORD-2026-001
+[Ozon] Method: Credit Card {holder='Egor Petrov', card='**** **** **** 4242'}
+[Ozon] Amount: 2799.96
+[Ozon] Payment processed successfully.
+Order ORD-2026-001 payment status: PENDING -> SUCCESS
+
+=== PAYMENT SCENARIO 2 ===
+
+[Wildberries] Starting payment for order: ORD-2026-001
+[Wildberries] Method: Digital Wallet {provider='YuMoney', walletId='wallet-7788'}
+[Wildberries] Amount: 2799.96
+[Wildberries] Payment processed successfully.
+Scenario 2 standalone payment result: SUCCESS
+
+=== PAYMENT SCENARIO 3 ===
+
+[Ozon] Starting payment for order: ORD-2026-001
+[Ozon] Method: Cash On Delivery {address='Bali, Umalas, 12 Palm Street'}
+[Ozon] Amount: 2799.96
+[Ozon] Payment processed successfully.
+Scenario 3 standalone payment result: SUCCESS
+Order ORD-2026-001 status: PROCESSING -> SHIPPED
+Order ORD-2026-001 status: SHIPPED -> DELIVERED
+
+=== FINAL ORDER SUMMARY ===
+Order ID: ORD-2026-001
+Customer: Egor Petrov
+Items count: 3
+Final amount: 2799.96
+Final order status: DELIVERED
+Current payment status: SUCCESS
+Three required payment scenarios were demonstrated in console output.
